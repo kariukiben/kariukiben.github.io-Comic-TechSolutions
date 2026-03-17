@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - NovaTech Solutions</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .product-detail {
+            padding: 60px 20px;
+            background: white;
+            min-height: calc(100vh - 200px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .detail-container {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .detail-image {
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .detail-image img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .detail-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .detail-info h1 {
+            font-size: 32px;
+            color: #222;
+            margin-bottom: 10px;
+        }
+        .detail-price {
+            font-size: 28px;
+            color: #28a745;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .specifications {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .specifications h3 {
+            color: #222;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #1a73e8;
+            padding-bottom: 10px;
+        }
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 14px;
+        }
+        .spec-label {
+            font-weight: 600;
+            color: #333;
+        }
+        .spec-value {
+            color: #666;
+        }
+        .detail-buttons {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .product-nav {
+            margin-top: 30px;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            padding: 10px 20px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: white;
+            color: #333;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        .nav-btn:hover:not(:disabled) {
+            background: #1a73e8;
+            color: white;
+            border-color: #1a73e8;
+        }
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        @media (max-width: 768px) {
+            .detail-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .detail-info h1 {
+                font-size: 24px;
+            }
+            .detail-price {
+                font-size: 22px;
+            }
+            .detail-buttons {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="logo">
+            <h1>NovaTech Solutions</h1>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="gallery.html">Products</a>
+            <a href="directors.html">Directors</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+    </div>
+</header>
+
+<section class="product-detail">
+    <div class="detail-container">
+        <div class="detail-image">
+            <img id="productImage" src="" alt="Product">
+        </div>
+        <div class="detail-info">
+            <h1 id="productName"></h1>
+            <div class="detail-price" id="productPrice"></div>
+            <div class="specifications">
+                <h3>Key Specifications</h3>
+                <div id="specsList"></div>
+            </div>
+            <div class="detail-buttons">
+                <button class="btn btn-primary">Add to Cart</button>
+                <a href="gallery.html" class="btn btn-secondary">Back to Products</a>
+            </div>
+            <div class="product-nav" id="productNav"></div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 NovaTech Solutions</p>
+</footer>
+
+<script>
+    // All 105 products with detailed specs
+    const allProducts = [
+        { id: 1, name: "Nova X Smartphone", price: "KES 38,000", image: "https://images.unsplash.com/photo-1511707267537-b85faf00021e?w=600&h=600&fit=crop?w=600&h=600&fit=crop", specs: [{ label: "Display", value: "6.7\" AMOLED, 120Hz" }, { label: "Processor", value: "Snapdragon 8 Gen 2" }, { label: "RAM", value: "12GB" }, { label: "Storage", value: "256GB" }, { label: "Camera", value: "108MP Main + 50MP Ultra-wide" }, { label: "Battery", value: "5000mAh with 65W Fast Charging" }] },
+        { id: 2, name: "Nova Pro Max", price: "KES 55,000", image: "https://images.unsplash.com/photo-1552286881-e76055e825e0?w=600&h=600&fit=crop?w=600&h=600&fit=crop", specs: [{ label: "Display", value: "6.9\" Super Retina XDR" }, { label: "Processor", value: "A16 Bionic" }, { label: "RAM", value: "6GB" }, { label: "Storage", value: "128GB" }, { label: "Camera", value: "48MP Main + 12MP Ultra-wide" }, { label: "Battery", value: "4352mAh" }] },
+        { id: 3, name: "Nova Lite", price: "KES 22,000", image: "https://images.unsplash.com/photo-1567581935884-eadf8faf4952?w=600&h=600&fit=crop?w=600&h=600&fit=crop", specs: [{ label: "Display", value: "6.1\" IPS LCD" }, { label: "Processor", value: "A14 Bionic" }, { label: "RAM", value: "4GB" }, { label: "Storage", value: "64GB" }, { label: "Camera", value: "12MP Single" }, { label: "Battery", value: "3110mAh" }] },
+        { id: 4, name: "Nova Ultra", price: "KES 75,000", image: "https://images.unsplash.com/photo-1505228395891-9a51e7e86e81?w=600&h=600&fit=crop?w=600&h=600&fit=crop", specs: [{ label: "Display", value: "6.8\" Dynamic AMOLED" }, { label: "Processor", value: "Snapdragon 8 Gen 2 Ultra" }, { label: "RAM", value: "16GB" }, { label: "Storage", value: "512GB" }, { label: "Camera", value: "200MP Main Camera" }, { label: "Battery", value: "5000mAh" }] },
+        { id: 5, name: "Nova Mini", price: "KES 18,000", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=600&fit=crop?w=600&h=600&fit=crop", specs: [{ label: "Display", value: "5.4\" OLED" }, { label: "Processor", value: "A15 Bionic" }, { label: "RAM", value: "3GB" }, { label: "Storage", value: "64GB" }, { label: "Camera", value: "12MP Single" }, { label: "Battery", value: "2815mAh" }] },
+        { id: 6, name: "Nova Plus", price: "KES 42,000", image: "https://images.unsplash.com/photo-1511854571012-75ca9d3a65a4?w=600&h=600&fit=crop?w=600&h=600&fit=crop", specs: [{ label: "Display", value: "6.5\" LCD" }, { label: "Processor", value: "Snapdragon 870" }, { label: "RAM", value: "8GB" }, { label: "Storage", value: "128GB" }, { label: "Camera", value: "64MP Main" }, { label: "Battery", value: "4500mAh" }] },
+        { id: 7, name: "Nova Edge", price: "KES 65,000", image: "https://images.unsplash.com/photo-1563949545-0e4b0f3a8f5e?w=600&h=600&fit=crop?w=600&h=600&fit=crop", specs: [{ label: "Display", value: "6.7\" Curved AMOLED" }, { label: "Processor", value: "Snapdragon 8 Gen 1" }, { label: "RAM", value: "12GB" }, { label: "Storage", value: "256GB" }, { label: "Camera", value: "50MP Main" }, { label: "Battery", value: "4800mAh" }] },
+        { id: 8, name: "Nova Prime", price: "KES 28,000", image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&h=600&fit=crop?w=600&h=600&fit=crop", specs: [{ label: "Display", value: "6.3\" IPS" }, { label: "Processor", value: "Helio G95" }, { label: "RAM", value: "6GB" }, { label: "Storage", value: "128GB" }, { label: "Camera", value: "48MP Main" }, { label: "Battery", value: "5000mAh" }] },
+        { id: 9, name: "Nova Elite", price: "KES 85,000", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&h=600&fit=crop?w=600&h=600&fit=crop", specs: [{ label: "Display", value: "6.8\" AMOLED 144Hz" }, { label: "Processor", value: "Snapdragon 8 Gen 2 Pro" }, { label: "RAM", value: "16GB" }, { label: "Storage", value: "512GB" }, { label: "Camera", value: "108MP + 50MP" }, { label: "Battery", value: "5500mAh" }] },
+        { id: 10, name: "Nova Core", price: "KES 15,000", image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600&h=600&fit=crop?w=600&h=600&fit=crop", specs: [{ label: "Display", value: "5.0\" IPS" }, { label: "Processor", value: "Helio G25" }, { label: "RAM", value: "2GB" }, { label: "Storage", value: "32GB" }, { label: "Camera", value: "8MP Single" }, { label: "Battery", value: "5000mAh" }] },
+        { id: 11, name: "NovaBook Pro", price: "KES 120,000", image: "https://images.unsplash.com/photo-1588872657840-790ff3bda24?w=600&h=600&fit=crop5", specs: [{ label: "Processor", value: "Intel Core i7-13700H" }, { label: "RAM", value: "16GB DDR5" }, { label: "Storage", value: "512GB NVMe SSD" }, { label: "Display", value: "15.6\" 2.5K IPS" }, { label: "Graphics", value: "Intel Iris Xe" }, { label: "Battery", value: "52Wh, 12+ hours" }] },
+        { id: 12, name: "NovaBook Gaming", price: "KES 165,000", image: "https://images.unsplash.com/photo-1593642634315-48f5414c3ad?w=600&h=600&fit=crop9", specs: [{ label: "Processor", value: "Intel i9-13900HX" }, { label: "RAM", value: "32GB DDR5" }, { label: "Storage", value: "1TB NVMe SSD" }, { label: "Display", value: "17.3\" 4K 144Hz" }, { label: "Graphics", value: "RTX 4090" }, { label: "Battery", value: "90Wh" }] },
+        { id: 13, name: "NovaBook Air", price: "KES 85,000", image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa9?w=600&h=600&fit=crop7", specs: [{ label: "Processor", value: "M2 Pro" }, { label: "RAM", value: "8GB Unified Memory" }, { label: "Storage", value: "256GB SSD" }, { label: "Display", value: "13.3\" Liquid Retina" }, { label: "Graphics", value: "M2 Pro GPU" }, { label: "Weight", value: "1.24kg" }] },
+        { id: 14, name: "NovaBook Studio", price: "KES 180,000", image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a4?w=600&h=600&fit=crop6", specs: [{ label: "Processor", value: "AMD Ryzen 7 Pro" }, { label: "RAM", value: "32GB LPDDR5" }, { label: "Storage", value: "1TB PCIe SSD" }, { label: "Display", value: "14\" 2.8K OLED" }, { label: "Graphics", value: "Radeon Graphics" }, { label: "Battery", value: "63Wh" }] },
+        { id: 15, name: "NovaBook Business", price: "KES 95,000", image: "https://images.unsplash.com/photo-1516387938699-c52646db42d?w=600&h=600&fit=cropa", specs: [{ label: "Processor", value: "Intel Core i5-1340P" }, { label: "RAM", value: "8GB DDR4" }, { label: "Storage", value: "256GB SSD" }, { label: "Display", value: "14\" 1080p FHD" }, { label: "Graphics", value: "Iris Xe" }, { label: "Battery", value: "40Wh" }] },
+        { id: 16, name: "NovaBook Creator", price: "KES 150,000", image: "https://images.unsplash.com/photo-1588678230604-c2aef5e4059?w=600&h=600&fit=crop0", specs: [{ label: "Processor", value: "Intel i7-12700H" }, { label: "RAM", value: "32GB DDR5" }, { label: "Storage", value: "1TB NVMe" }, { label: "Display", value: "16\" 4K 120Hz" }, { label: "Graphics", value: "RTX 3070 Ti" }, { label: "Color Accuracy", value: "100% DCI-P3" }] },
+        { id: 17, name: "NovaBook Ultra", price: "KES 210,000", image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd6?w=600&h=600&fit=crop4", specs: [{ label: "Processor", value: "Intel Xeon" }, { label: "RAM", value: "64GB ECC" }, { label: "Storage", value: "2TB SSD RAID" }, { label: "Display", value: "17\" 4K Touchscreen" }, { label: "Graphics", value: "RTX 4090 Professional" }, { label: "Build", value: "Aluminum Chassis" }] },
+        { id: 18, name: "NovaBook Lite", price: "KES 65,000", image: "https://images.unsplash.com/photo-1517694712125-e7ac2a5a69d?w=600&h=600&fit=crop2", specs: [{ label: "Processor", value: "Pentium Gold" }, { label: "RAM", value: "4GB DDR4" }, { label: "Storage", value: "128GB SSD" }, { label: "Display", value: "11.6\" HD" }, { label: "Graphics", value: "Intel UHD" }, { label: "Weight", value: "0.98kg" }] },
+        { id: 19, name: "NovaBook Pro Max", price: "KES 195,000", image: "https://images.unsplash.com/photo-1561070791-2526d30994b?w=600&h=600&fit=crop5", specs: [{ label: "Processor", value: "M1 Pro Max" }, { label: "RAM", value: "32GB Unified" }, { label: "Storage", value: "1TB SSD" }, { label: "Display", value: "16\" Liquid Retina XDR" }, { label: "Graphics", value: "19-core GPU" }, { label: "Battery", value: "100Wh" }] },
+        { id: 20, name: "NovaBook Entry", price: "KES 45,000", image: "https://images.unsplash.com/photo-1503387762519-52582bc84b2?w=600&h=600&fit=crop7", specs: [{ label: "Processor", value: "Celeron N3350" }, { label: "RAM", value: "2GB DDR4" }, { label: "Storage", value: "32GB eMMC" }, { label: "Display", value: "11.6\" IPS" }, { label: "Graphics", value: "Intel HD 500" }, { label: "OS", value: "Windows 11" }] },
+        { id: 21, name: "Nova Tab Pro", price: "KES 85,000", image: "https://images.unsplash.com/photo-1611186871348-b1ce696e52c?w=600&h=600&fit=crop9", specs: [{ label: "Display", value: "12.9\" Liquid Retina XDR" }, { label: "Processor", value: "M2" }, { label: "RAM", value: "8GB" }, { label: "Storage", value: "256GB" }, { label: "Camera", value: "12MP + LiDAR" }, { label: "Battery", value: "10000mAh" }] },
+        { id: 22, name: "Nova Tab Air", price: "KES 52,000", image: "https://images.unsplash.com/photo-1561371264-fbf36ac0ee0?w=600&h=600&fit=crope", specs: [{ label: "Display", value: "10.9\" Liquid Retina" }, { label: "Processor", value: "M1" }, { label: "RAM", value: "8GB" }, { label: "Storage", value: "64GB" }, { label: "Camera", value: "12MP" }, { label: "Battery", value: "7606mAh" }] },
+        { id: 23, name: "Nova Tab Ultra", price: "KES 125,000", image: "https://images.unsplash.com/photo-1600054894469-fef0055a9f1?w=600&h=600&fit=cropf", specs: [{ label: "Display", value: "14.1\" 120Hz" }, { label: "Processor", value: "Snapdragon 8 Gen 1 Lead" }, { label: "RAM", value: "12GB" }, { label: "Storage", value: "512GB" }, { label: "Camera", value: "13MP + 13MP" }, { label: "Battery", value: "11500mAh" }] },
+        { id: 24, name: "Nova Tab Mini", price: "KES 35,000", image: "https://images.unsplash.com/photo-1572635196237-14b3f281503?w=600&h=600&fit=cropf", specs: [{ label: "Display", value: "7.9\" IPS" }, { label: "Processor", value: "A14 Bionic" }, { label: "RAM", value: "3GB" }, { label: "Storage", value: "64GB" }, { label: "Camera", value: "8MP" }, { label: "Battery", value: "5124mAh" }] },
+        { id: 25, name: "Nova Tab 11", price: "KES 68,000", image: "https://images.unsplash.com/photo-1536431311894-8680c6e746d?w=600&h=600&fit=crop2", specs: [{ label: "Display", value: "11\" IPS 90Hz" }, { label: "Processor", value: "MediaTek Kompanio" }, { label: "RAM", value: "6GB" }, { label: "Storage", value: "128GB" }, { label: "Camera", value: "13MP + 8MP" }, { label: "Battery", value: "7700mAh" }] },
+        { id: 26, name: "Nova Tab Creator", price: "KES 98,000", image: "https://images.unsplash.com/photo-1600054896652-d8bccb1fa7a?w=600&h=600&fit=cropa", specs: [{ label: "Display", value: "13\" 4K 120Hz" }, { label: "Processor", value: "Snapdragon 8 Plus Gen 1" }, { label: "RAM", value: "8GB" }, { label: "Storage", value: "256GB" }, { label: "Stylus", value: "4096 Pressure Levels" }, { label: "Battery", value: "10100mAh" }] },
+        { id: 27, name: "Nova Tab Student", price: "KES 28,000", image: "https://images.unsplash.com/photo-1593642532400-2682a8f00a1?w=600&h=600&fit=crop8", specs: [{ label: "Display", value: "10.1\" IPS" }, { label: "Processor", value: "MediaTek Helio G80" }, { label: "RAM", value: "3GB" }, { label: "Storage", value: "32GB" }, { label: "Camera", value: "8MP + 5MP" }, { label: "Battery", value: "5000mAh" }] },
+        { id: 28, name: "Nova Tab Plus", price: "KES 75,000", image: "https://images.unsplash.com/photo-1554438771-1a85e5b67b6?w=600&h=600&fit=crop6", specs: [{ label: "Display", value: "11\" OLED 120Hz" }, { label: "Processor", value: "Snapdragon 7 Gen 1" }, { label: "RAM", value: "8GB" }, { label: "Storage", value: "256GB" }, { label: "Camera", value: "13MP Main" }, { label: "Battery", value: "8800mAh" }] },
+        { id: 29, name: "Nova Tab Gaming", price: "KES 110,000", image: "https://images.unsplash.com/photo-1580523668235-4e0b23b3dfe?w=600&h=600&fit=crop1", specs: [{ label: "Display", value: "12.4\" AMOLED 120Hz" }, { label: "Processor", value: "Snapdragon 8 Gen 1 Plus" }, { label: "RAM", value: "12GB" }, { label: "Storage", value: "256GB" }, { label: "Cooling", value: "Vapor Chamber" }, { label: "Battery", value: "10000mAh" }] },
+        { id: 30, name: "Nova Tab Basic", price: "KES 18,000", image: "https://images.unsplash.com/photo-1606813909359-d2c6c06fa7c?w=600&h=600&fit=crop5", specs: [{ label: "Display", value: "7\" IPS" }, { label: "Processor", value: "MediaTek MT8163" }, { label: "RAM", value: "1GB" }, { label: "Storage", value: "8GB" }, { label: "Camera", value: "2MP" }, { label: "Battery", value: "2910mAh" }] },
+        { id: 31, name: "Nova Watch 3", price: "KES 14,500", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf3?w=600&h=600&fit=crop0", specs: [{ label: "Display", value: "1.9\" AMOLED" }, { label: "Processor", value: "Dual-core 1.0GHz" }, { label: "RAM", value: "1GB" }, { label: "Storage", value: "8GB" }, { label: "Sensors", value: "Heart Rate, SpO2, GPS" }, { label: "Battery", value: "7 days" }] },
+        { id: 32, name: "Nova Watch Pro", price: "KES 22,000", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf3?w=600&h=600&fit=crop0", specs: [{ label: "Display", value: "1.4\" AMOLED" }, { label: "Processor", value: "Dual-core 1.2GHz" }, { label: "RAM", value: "1GB" }, { label: "Storage", value: "16GB" }, { label: "Features", value: "GPS, NFC, 5ATM" }, { label: "Battery", value: "14 days" }] },
+        { id: 33, name: "Nova Watch Ultra", price: "KES 28,000", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf3?w=600&h=600&fit=crop0", specs: [{ label: "Display", value: "1.5\" Retina LTPO AMOLED" }, { label: "Processor", value: "Quad-core 1.5GHz" }, { label: "RAM", value: "2GB" }, { label: "Storage", value: "32GB" }, { label: "Chip", value: "S9 SiP" }, { label: "Battery", value: "21 days" }] },
+        { id: 34, name: "Nova Watch Sport", price: "KES 12,000", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf3?w=600&h=600&fit=crop0", specs: [{ label: "Display", value: "1.3\" OLED" }, { label: "Processor", value: "Dual-core" }, { label: "RAM", value: "512MB" }, { label: "Storage", value: "4GB" }, { label: "Water Resistance", value: "10ATM" }, { label: "Battery", value: "10 days" }] },
+        { id: 35, name: "Nova Watch Fit", price: "KES 9,500", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf3?w=600&h=600&fit=crop0", specs: [{ label: "Display", value: "1.2\" LCD" }, { label: "Processor", value: "Single-core" }, { label: "RAM", value: "256MB" }, { label: "Storage", value: "2GB" }, { label: "Features", value: "Sleep Tracking" }, { label: "Battery", value: "7 days" }] },
+        { id: 36, name: "Nova Watch Elite", price: "KES 35,000", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf3?w=600&h=600&fit=crop0", specs: [{ label: "Display", value: "1.6\" AMOLED Always-On" }, { label: "Processor", value: "Octa-core 2.0GHz" }, { label: "RAM", value: "2GB" }, { label: "Storage", value: "64GB" }, { label: "Connectivity", value: "5G Ready" }, { label: "Battery", value: "30 days" }] },
+        { id: 37, name: "Nova Watch Kids", price: "KES 6,500", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf3?w=600&h=600&fit=crop0", specs: [{ label: "Display", value: "1.0\" LCD" }, { label: "Processor", value: "Basic ARMv7" }, { label: "RAM", value: "128MB" }, { label: "Storage", value: "1GB" }, { label: "Features", value: "GPS, SOS Call" }, { label: "Battery", value: "5 days" }] },
+        { id: 38, name: "Nova Watch Pro Max", price: "KES 32,000", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf3?w=600&h=600&fit=crop0", specs: [{ label: "Display", value: "2.0\" LTPO AMOLED" }, { label: "Processor", value: "Quad-core 1.8GHz" }, { label: "RAM", value: "2GB" }, { label: "Storage", value: "32GB" }, { label: "Features", value: "ECG, Blood Pressure" }, { label: "Battery", value: "28 days" }] },
+        { id: 39, name: "Nova Watch Classic", price: "KES 18,000", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf3?w=600&h=600&fit=crop0", specs: [{ label: "Design", value: "Classic Analog" }, { label: "Movement", value: "Quartz" }, { label: "Water Resistance", value: "5ATM" }, { label: "Material", value: "Stainless Steel" }, { label: "Size", value: "42mm" }, { label: "Battery", value: "2 years" }] },
+        { id: 40, name: "Nova Watch Mini", price: "KES 11,000", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf3?w=600&h=600&fit=crop0", specs: [{ label: "Display", value: "0.95\" OLED" }, { label: "Processor", value: "Single-core" }, { label: "RAM", value: "512MB" }, { label: "Storage", value: "2GB" }, { label: "Size", value: "Compact" }, { label: "Battery", value: "5 days" }] },
+        { id: 41, name: "Nova Buds", price: "KES 6,500", image: "https://images.unsplash.com/photo-1606813909359-d2c6c06fa7c?w=600&h=600&fit=crop5", specs: [{ label: "Type", value: "True Wireless" }, { label: "Driver", value: "6mm Dynamic" }, { label: "Frequency", value: "20Hz - 20kHz" }, { label: "Noise Cancellation", value: "Active" }, { label: "Battery", value: "5 hours + case" }, { label: "Connectivity", value: "Bluetooth 5.2" }] },
+        { id: 42, name: "Nova Buds Pro", price: "KES 9,500", image: "https://images.unsplash.com/photo-1606813909359-d2c6c06fa7c?w=600&h=600&fit=crop5", specs: [{ label: "Type", value: "True Wireless Pro" }, { label: "Driver", value: "10mm Dynamic + BA" }, { label: "ANC", value: "Ultra-Adaptive ANC" }, { label: "Transparency", value: "Ambient Mode" }, { label: "Battery", value: "6 hours + case" }, { label: "Charging", value: "Wireless" }] },
+        { id: 43, name: "Nova Buds Max", price: "KES 12,000", image: "https://images.unsplash.com/photo-1606813909359-d2c6c06fa7c?w=600&h=600&fit=crop5", specs: [{ label: "Type", value: "Premium Wireless" }, { label: "Driver", value: "Dual BA" }, { label: "Impedance", value: "32 Ohm" }, { label: "Frequency", value: "15Hz - 40kHz" }, { label: "Battery", value: "8 hours" }, { label: "Features", value: "Custom Fit Silicone" }] },
+        { id: 44, name: "Over-Ear Headphones", price: "KES 9,500", image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8d?w=600&h=600&fit=cropf", specs: [{ label: "Type", value: "Over-Ear" }, { label: "Driver", value: "40mm" }, { label: "Frequency", value: "20Hz - 20kHz" }, { label: "Impedance", value: "32 Ohm" }, { label: "Connectivity", value: "Bluetooth 5.0" }, { label: "Battery", value: "30 hours" }] },
+        { id: 45, name: "Nova Wired Earphones", price: "KES 1,500", image: "https://images.unsplash.com/photo-1585386959984-a4155223169?w=600&h=600&fit=crop1", specs: [{ label: "Type", value: "Wired" }, { label: "Connector", value: "3.5mm Jack" }, { label: "Driver", value: "10mm" }, { label: "Impedance", value: "16 Ohm" }, { label: "Cable Length", value: "1.2m" }, { label: "Warranty", value: "1 year" }] },
+        { id: 46, name: "Bluetooth Speaker", price: "KES 5,800", image: "https://images.unsplash.com/photo-1585060544812-6b45742d762?w=600&h=600&fit=cropf", specs: [{ label: "Type", value: "Portable" }, { label: "Power", value: "10W RMS" }, { label: "Frequency", value: "50Hz - 20kHz" }, { label: "Battery", value: "12 hours" }, { label: "Water Resistance", value: "IPX7" }, { label: "Connectivity", value: "Bluetooth 5.0" }] },
+        { id: 47, name: "Professional Headphones", price: "KES 18,000", image: "https://images.unsplash.com/photo-1487215078519-e21cc028cb2?w=600&h=600&fit=crop9", specs: [{ label: "Type", value: "Studio Monitor" }, { label: "Driver", value: "50mm" }, { label: "Frequency", value: "10Hz - 40kHz" }, { label: "Impedance", value: "64 Ohm" }, { label: "Connectivity", value: "Wired + Wireless" }, { label: "Use", value: "Professional Audio" }] },
+        { id: 48, name: "Gaming Headset", price: "KES 8,500", image: "https://images.unsplash.com/photo-1484704849700-f032a568e94?w=600&h=600&fit=crop4", specs: [{ label: "Type", value: "Gaming Headset" }, { label: "Driver", value: "50mm" }, { label: "Microphone", value: "Noise Cancelling" }, { label: "Surround", value: "7.1 Virtual" }, { label: "Compatibility", value: "Multi-Platform" }, { label: "Battery", value: "20 hours" }] },
+        { id: 49, name: "Wireless Earbuds Pro", price: "KES 7,800", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30?w=600&h=600&fit=crope", specs: [{ label: "Type", value: "True Wireless" }, { label: "Driver", value: "8mm" }, { label: "ANC", value: "Adaptive ANC" }, { label: "Battery", value: "7 hours + case" }, { label: "Charging", value: "USB-C Fast" }, { label: "Material", value: "Titanium Alloy" }] },
+        { id: 50, name: "Portable Speaker", price: "KES 4,200", image: "https://images.unsplash.com/photo-1576157192033-2300a3e33be?w=600&h=600&fit=crop5", specs: [{ label: "Type", value: "Compact Portable" }, { label: "Power", value: "5W" }, { label: "Battery", value: "8 hours" }, { label: "Water Resistance", value: "IPX5" }, { label: "Weight", value: "250g" }, { label: "Color Options", value: "Multiple" }] },
+        { id: 51, name: "Fast Charger", price: "KES 2,300", image: "https://images.unsplash.com/photo-1612831661288-0d6f2fa14a3?w=600&h=600&fit=crope", specs: [{ label: "Power", value: "65W USB-C" }, { label: "Compatibility", value: "Universal PD" }, { label: "Input", value: "100-240V" }, { label: "Safety", value: "Multiple Protections" }, { label: "Cable", value: "Included" }, { label: "Warranty", value: "2 years" }] },
+        { id: 52, name: "Nova Power Bank", price: "KES 4,200", image: "https://images.unsplash.com/photo-1587829741301-dc798b83add?w=600&h=600&fit=crop3", specs: [{ label: "Capacity", value: "20000mAh" }, { label: "Output", value: "Dual USB + USB-C" }, { label: "Fast Charge", value: "65W" }, { label: "Input Ports", value: "USB-C" }, { label: "Display", value: "LED Indicator" }, { label: "Weight", value: "400g" }] },
+        { id: 53, name: "USB-C Cable", price: "KES 800", image: "https://images.unsplash.com/photo-1609043152269-423dbba4e7e?w=600&h=600&fit=crop1", specs: [{ label: "Type", value: "USB 3.1 Type-C" }, { label: "Length", value: "1.5m" }, { label: "Current", value: "5A" }, { label: "Voltage", value: "Up to 100V" }, { label: "Material", value: "Braided Nylon" }, { label: "Warranty", value: "Lifetime" }] },
+        { id: 54, name: "Lightning Cable", price: "KES 700", image: "https://images.unsplash.com/photo-1609043152269-423dbba4e7e?w=600&h=600&fit=crop1", specs: [{ label: "Type", value: "Lightning Connector" }, { label: "Length", value: "1.0m" }, { label: "MFi Certified", value: "Yes" }, { label: "Data Transfer", value: "480Mbps" }, { label: "Material", value: "TPE" }, { label: "Compatibility", value: "All iDevices" }] },
+        { id: 55, name: "Screen Protector", price: "KES 500", image: "https://images.unsplash.com/photo-1609043152269-423dbba4e7e?w=600&h=600&fit=crop1", specs: [{ label: "Material", value: "Tempered Glass" }, { label: "Thickness", value: "0.3mm" }, { label: "Hardness", value: "9H" }, { label: "Compatibility", value: "Universal Sizes" }, { label: "Installation", value: "Easy with Kit" }, { label: "Count", value: "2 Pack" }] },
+        { id: 56, name: "Phone Case", price: "KES 1,200", image: "https://images.unsplash.com/photo-1606966248051-5ce98369f5e?w=600&h=600&fit=crop2", specs: [{ label: "Material", value: "Hybrid TPU + PC" }, { label: "Protection", value: "Military Grade" }, { label: "Design", value: "Slim Profile" }, { label: "Color Options", value: "12+ Colors" }, { label: "Drop Protection", value: "Up to 6ft" }, { label: "Warranty", value: "1 year" }] },
+        { id: 57, name: "Tempered Glass", price: "KES 600", image: "https://images.unsplash.com/photo-1609043152269-423dbba4e7e?w=600&h=600&fit=crop1", specs: [{ label: "Type", value: "Tempered Glass Screen Protector" }, { label: "Thickness", value: "0.26mm" }, { label: "Coverage", value: "Full Screen" }, { label: "Hardness", value: "9H" }, { label: "Installation Kit", value: "Included" }, { label: "Quantity", value: "3 Pack" }] },
+        { id: 58, name: "Wireless Charger", price: "KES 2,500", image: "https://images.unsplash.com/photo-1609043152269-423dbba4e7e?w=600&h=600&fit=crop1", specs: [{ label: "Type", value: "Qi Wireless" }, { label: "Power", value: "15W Max" }, { label: "Compatibility", value: "Most Phones" }, { label: "Input", value: "USB Type-C" }, { label: "Material", value: "Non-Slip Silicone" }, { label: "LED Indicator", value: "Yes" }] },
+        { id: 59, name: "Phone Stand", price: "KES 900", image: "https://images.unsplash.com/photo-1609043152269-423dbba4e7e?w=600&h=600&fit=crop1", specs: [{ label: "Type", value: "Adjustable Desktop" }, { label: "Material", value: "Aluminum Alloy" }, { label: "Angle", value: "0-60 Degrees" }, { label: "Compatibility", value: "Universal" }, { label: "Weight Capacity", value: "2kg" }, { label: "Portability", value: "Foldable" }] },
+        { id: 60, name: "Laptop Stand", price: "KES 3,500", image: "https://images.unsplash.com/photo-1612831661288-0d6f2fa14a3?w=600&h=600&fit=crope", specs: [{ label: "Material", value: "Aluminum" }, { label: "Height Adjustable", value: "7-stage" }, { label: "Max Weight", value: "10kg" }, { label: "Compatibility", value: "10-17 inch" }, { label: "Portability", value: "Foldable" }, { label: "Design", value: "Non-slip Base" }] },
+        { id: 61, name: "USB Hub", price: "KES 2,800", image: "https://images.unsplash.com/photo-1609043152269-423dbba4e7e?w=600&h=600&fit=crop1", specs: [{ label: "Ports", value: "7x USB 3.0" }, { label: "Data Speed", value: "5Gbps" }, { label: "Power Supply", value: "Included" }, { label: "Compatibility", value: "Universal" }, { label: "Cable Length", value: "1.2m" }, { label: "Material", value: "ABS Plastic" }] },
+        { id: 62, name: "HDMI Cable", price: "KES 1,200", image: "https://images.unsplash.com/photo-1609043152269-423dbba4e7e?w=600&h=600&fit=crop1", specs: [{ label: "Version", value: "HDMI 2.1" }, { label: "Length", value: "2m" }, { label: "Resolution", value: "8K@60Hz" }, { label: "Bandwidth", value: "48Gbps" }, { label: "Connector", value: "Gold Plated" }, { label: "Compatibility", value: "All Devices" }] },
+        { id: 63, name: "Laptop Bag", price: "KES 4,500", image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a6?w=600&h=600&fit=crop2", specs: [{ label: "Capacity", value: "15.6 inch" }, { label: "Material", value: "Water-Resistant Nylon" }, { label: "Compartments", value: "Multiple" }, { label: "Padding", value: "Protective Foam" }, { label: "Straps", value: "Shoulder + Handle" }, { label: "Color", value: "Black/Gray" }] },
+        { id: 64, name: "Webcam", price: "KES 4,500", image: "https://images.unsplash.com/photo-1583223667854-ea9e9c7e1d9?w=600&h=600&fit=cropb", specs: [{ label: "Resolution", value: "1080p Full HD" }, { label: "Frame Rate", value: "30fps" }, { label: "Sensor", value: "CMOS 2MP" }, { label: "FOV", value: "90 degrees" }, { label: "Microphone", value: "Built-in Stereo" }, { label: "Connectivity", value: "USB 2.0" }] },
+        { id: 65, name: "Microphone", price: "KES 5,800", image: "https://images.unsplash.com/photo-1612831661288-0d6f2fa14a3?w=600&h=600&fit=crope", specs: [{ label: "Type", value: "USB Condenser" }, { label: "Frequency", value: "50Hz - 20kHz" }, { label: "Directivity", value: "Cardioid" }, { label: "Sensitivity", value: "-35dBV/Pa" }, { label: "Sampling", value: "48kHz" }, { label: "Material", value: "Aluminum" }] },
+        { id: 66, name: "Mechanical Keyboard", price: "KES 7,000", image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca?w=600&h=600&fit=crop8", specs: [{ label: "Switches", value: "Blue Mechanical" }, { label: "Backlight", value: "RGB Per-Key" }, { label: "Layout", value: "Full Size 104-key" }, { label: "Connection", value: "USB Type-C" }, { label: "Material", value: "Aluminum Frame" }, { label: "Key Rollover", value: "N-key" }] },
+        { id: 67, name: "Gaming Mouse", price: "KES 3,200", image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d?w=600&h=600&fit=crop3", specs: [{ label: "DPI", value: "16000 Max" }, { label: "Buttons", value: "8 Programmable" }, { label: "Polling Rate", value: "1000Hz" }, { label: "Weight", value: "95g" }, { label: "Material", value: "Ergonomic Grip" }, { label: "Connectivity", value: "USB Wired" }] },
+        { id: 68, name: "Gaming Mouse Pad", price: "KES 1,800", image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d?w=600&h=600&fit=crop3", specs: [{ label: "Size", value: "900x400mm" }, { label: "Material", value: "Cloth + Rubber Base" }, { label: "Thickness", value: "4mm" }, { label: "Surface", value: "Low Friction" }, { label: "Stitched Edges", value: "Yes" }, { label: "Color", value: "Black" }] },
+        { id: 69, name: "Wireless Mouse", price: "KES 2,400", image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d?w=600&h=600&fit=crop3", specs: [{ label: "Type", value: "Wireless 2.4GHz" }, { label: "DPI", value: "1600 Max" }, { label: "Battery", value: "AA x2 (18 months)" }, { label: "Range", value: "10m" }, { label: "Buttons", value: "3 Standard" }, { label: "Design", value: "Ergonomic" }] },
+        { id: 70, name: "LED Keyboard", price: "KES 5,500", image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca?w=600&h=600&fit=crop8", specs: [{ label: "Switches", value: "Membrane" }, { label: "Backlight", value: "RGB Backlighting" }, { label: "Keys", value: "104-key US Layout" }, { label: "Connection", value: "Wired USB" }, { label: "Media Keys", value: "Yes" }, { label: "Volume Control", value: "Yes" }] },
+        { id: 71, name: "Wireless Keyboard", price: "KES 3,800", image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca?w=600&h=600&fit=crop8", specs: [{ label: "Type", value: "2.4GHz Wireless" }, { label: "Keys", value: "78-key Compact" }, { label: "Battery", value: "AA x2" }, { label: "Range", value: "10m" }, { label: "Material", value: "ABS Plastic" }, { label: "Quiet Keys", value: "Yes" }] },
+        { id: 72, name: "Monitor 24 inch", price: "KES 22,000", image: "https://images.unsplash.com/photo-1598970434795-0c54fe7c064?w=600&h=600&fit=crop2", specs: [{ label: "Resolution", value: "1920x1080 FHD" }, { label: "Panel Type", value: "IPS" }, { label: "Refresh Rate", value: "60Hz" }, { label: "Response Time", value: "5ms" }, { label: "Brightness", value: "250 nits" }, { label: "Connectivity", value: "HDMI + VGA" }] },
+        { id: 73, name: "Monitor 27 inch", price: "KES 32,000", image: "https://images.unsplash.com/photo-1598970434795-0c54fe7c064?w=600&h=600&fit=crop2", specs: [{ label: "Resolution", value: "2560x1440 QHD" }, { label: "Panel Type", value: "IPS" }, { label: "Refresh Rate", value: "75Hz" }, { label: "Response Time", value: "4ms" }, { label: "Brightness", value: "300 nits" }, { label: "Ports", value: "DisplayPort, HDMI" }] },
+        { id: 74, name: "Gaming Monitor", price: "KES 45,000", image: "https://images.unsplash.com/photo-1598970434795-0c54fe7c064?w=600&h=600&fit=crop2", specs: [{ label: "Resolution", value: "1920x1080 FHD" }, { label: "Refresh Rate", value: "144Hz" }, { label: "Panel Type", value: "TN" }, { label: "Response Time", value: "1ms" }, { label: "Color Accuracy", value: "99% sRGB" }, { label: "Curved", value: "1000R" }] },
+        { id: 75, name: "4K Monitor", price: "KES 65,000", image: "https://images.unsplash.com/photo-1598970434795-0c54fe7c064?w=600&h=600&fit=crop2", specs: [{ label: "Resolution", value: "3840x2160 4K" }, { label: "Panel Type", value: "IPS" }, { label: "Refresh Rate", value: "60Hz" }, { label: "Response Time", value: "5ms" }, { label: "HDR Support", value: "Yes" }, { label: "USB-C", value: "With Power Delivery" }] },
+        { id: 76, name: "Ultrawide Monitor", price: "KES 85,000", image: "https://images.unsplash.com/photo-1598970434795-0c54fe7c064?w=600&h=600&fit=crop2", specs: [{ label: "Resolution", value: "3440x1440" }, { label: "Size", value: "34 inch" }, { label: "Panel Type", value: "IPS" }, { label: "Refresh Rate", value: "100Hz" }, { label: "Curved", value: "1800R" }, { label: "Color Gamut", value: "98% DCI-P3" }] },
+        { id: 77, name: "Wireless Trackpad", price: "KES 4,200", image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d?w=600&h=600&fit=crop3", specs: [{ label: "Type", value: "Multi-touch" }, { label: "Connectivity", value: "Bluetooth 5.0" }, { label: "Gestures", value: "Multi-touch" }, { label: "Battery", value: "1 month+" }, { label: "Surface", value: "Glass" }, { label: "Compatibility", value: "Mac/PC" }] },
+        { id: 78, name: "USB-C Hub", price: "KES 5,500", image: "https://images.unsplash.com/photo-1609043152269-423dbba4e7e?w=600&h=600&fit=crop1", specs: [{ label: "Ports", value: "6-in-1" }, { label: "USB 3.0", value: "2x" }, { label: "HDMI", value: "4K@30Hz" }, { label: "USB-C", value: "Charging + Data" }, { label: "SD Card Reader", value: "Yes" }, { label: "Material", value: "Aluminum" }] },
+        { id: 79, name: "Docking Station", price: "KES 8,900", image: "https://images.unsplash.com/photo-1609043152269-423dbba4e7e?w=600&h=600&fit=crop1", specs: [{ label: "Type", value: "Universal" }, { label: "Ports", value: "10+ Ports" }, { label: "Display Output", value: "Dual 4K" }, { label: "Power Delivery", value: "100W" }, { label: "Connectivity", value: "USB-C" }, { label: "Compatibility", value: "Windows/Mac" }] },
+        { id: 80, name: "External SSD", price: "KES 18,000", image: "https://images.unsplash.com/photo-1588508065123-287b28e3f2b?w=600&h=600&fit=crop1", specs: [{ label: "Capacity", value: "1TB" }, { label: "Interface", value: "USB 3.1 Type-C" }, { label: "Speed", value: "Up to 1050MB/s" }, { label: "Durability", value: "IP65 Rated" }, { label: "Weight", value: "220g" }, { label: "Warranty", value: "3 years" }] },
+        { id: 81, name: "External HDD 1TB", price: "KES 8,900", image: "https://images.unsplash.com/photo-1588508065123-287b28e3f2b?w=600&h=600&fit=crop1", specs: [{ label: "Capacity", value: "1TB" }, { label: "Speed", value: "5400 RPM" }, { label: "Interface", value: "USB 3.0" }, { label: "Cache", value: "64MB" }, { label: "Noise", value: "< 25dB" }, { label: "Warranty", value: "2 years" }] },
+        { id: 82, name: "USB Flash 32GB", price: "KES 800", image: "https://images.unsplash.com/photo-1588702547923-7093a6c3ba3?w=600&h=600&fit=crop3", specs: [{ label: "Capacity", value: "32GB" }, { label: "Interface", value: "USB 3.0" }, { label: "Speed", value: "Up to 100MB/s" }, { label: "Compatibility", value: "Universal" }, { label: "Design", value: "Compact" }, { label: "Warranty", value: "Lifetime" }] },
+        { id: 83, name: "USB Flash 64GB", price: "KES 1,200", image: "https://images.unsplash.com/photo-1588702547923-7093a6c3ba3?w=600&h=600&fit=crop3", specs: [{ label: "Capacity", value: "64GB" }, { label: "Interface", value: "USB 3.1" }, { label: "Speed", value: "Up to 200MB/s" }, { label: "Material", value: "Aluminum" }, { label: "Design", value: "Ultra Compact" }, { label: "Warranty", value: "Lifetime" }] },
+        { id: 84, name: "USB Flash 128GB", price: "KES 2,200", image: "https://images.unsplash.com/photo-1588702547923-7093a6c3ba3?w=600&h=600&fit=crop3", specs: [{ label: "Capacity", value: "128GB" }, { label: "Interface", value: "USB 3.1 Gen 2" }, { label: "Speed", value: "Up to 450MB/s" }, { label: "Material", value: "Metal Casing" }, { label: "Security", value: "Hardware Encrypted" }, { label: "Warranty", value: "Lifetime" }] },
+        { id: 85, name: "MicroSD 64GB", price: "KES 1,500", image: "https://images.unsplash.com/photo-1609043152269-423dbba4e7e?w=600&h=600&fit=crop1", specs: [{ label: "Capacity", value: "64GB" }, { label: "Class", value: "10 UHS-I" }, { label: "Speed", value: "Up to 90MB/s" }, { label: "Compatibility", value: "All MicroSD Devices" }, { label: "Durability", value: "Temperature Proof" }, { label: "Warranty", value: "Lifetime" }] },
+        { id: 86, name: "MicroSD 128GB", price: "KES 2,800", image: "https://images.unsplash.com/photo-1609043152269-423dbba4e7e?w=600&h=600&fit=crop1", specs: [{ label: "Capacity", value: "128GB" }, { label: "Class", value: "10 UHS-3" }, { label: "Speed", value: "Up to 170MB/s" }, { label: "Video Format", value: "4K Compatible" }, { label: "Security", value: "Write Protected" }, { label: "Warranty", value: "Lifetime" }] },
+        { id: 87, name: "External HDD 2TB", price: "KES 14,500", image: "https://images.unsplash.com/photo-1588508065123-287b28e3f2b?w=600&h=600&fit=crop1", specs: [{ label: "Capacity", value: "2TB" }, { label: "Speed", value: "5400 RPM" }, { label: "Interface", value: "USB 3.0" }, { label: "Cache", value: "64MB" }, { label: "Backup Software", value: "Included" }, { label: "Warranty", value: "2 years" }] },
+        { id: 88, name: "External SSD 1TB", price: "KES 18,000", image: "https://images.unsplash.com/photo-1588508065123-287b28e3f2b?w=600&h=600&fit=crop1", specs: [{ label: "Capacity", value: "1TB" }, { label: "Interface", value: "USB-C 3.1" }, { label: "Speed", value: "Up to 1050MB/s" }, { label: "Portability", value: "Compact 130g" }, { label: "Shock Resistant", value: "Yes" }, { label: "Warranty", value: "3 years" }] },
+        { id: 89, name: "External SSD 2TB", price: "KES 32,000", image: "https://images.unsplash.com/photo-1588508065123-287b28e3f2b?w=600&h=600&fit=crop1", specs: [{ label: "Capacity", value: "2TB" }, { label: "Interface", value: "USB-C 3.2" }, { label: "Speed", value: "Up to 1400MB/s" }, { label: "Encryption", value: "AES 256-bit" }, { label: "Form Factor", value: "Ultra-slim" }, { label: "Warranty", value: "5 years" }] },
+        { id: 90, name: "Memory Card Reader", price: "KES 2,500", image: "https://images.unsplash.com/photo-1609043152269-423dbba4e7e?w=600&h=600&fit=crop1", specs: [{ label: "Type", value: "USB 3.0 Multi-Card" }, { label: "Supported Cards", value: "SD, MicroSD, CF" }, { label: "Speed", value: "Up to 100MB/s" }, { label: "Compact Design", value: "Travel-friendly" }, { label: "Compatibility", value: "Universal" }, { label: "Warranty", value: "1 year" }] },
+        { id: 91, name: "Smart Home Hub", price: "KES 9,800", image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd6?w=600&h=600&fit=crop4", specs: [{ label: "Compatibility", value: "HomeKit/Alexa/Google" }, { label: "Connectivity", value: "WiFi 6, Thread" }, { label: "Hub Type", value: "Central Controller" }, { label: "Devices Support", value: "100+" }, { label: "Setup", value: "Simple App-based" }, { label: "Warranty", value: "2 years" }] },
+        { id: 92, name: "Wi-Fi Router", price: "KES 6,800", image: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e?w=600&h=600&fit=crop7", specs: [{ label: "Standard", value: "WiFi 6 (802.11ax)" }, { label: "Speed", value: "AX6000 (6Gbps)" }, { label: "Coverage", value: "Up to 200m²" }, { label: "Ports", value: "1x WAN + 4x LAN" }, { label: "Antennas", value: "4 External" }, { label: "Security", value: "WPA3" }] },
+        { id: 93, name: "Smart Light Bulb", price: "KES 2,200", image: "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb?w=600&h=600&fit=crop4", specs: [{ label: "Type", value: "RGB Smart Bulb" }, { label: "Power", value: "9W (60W Equivalent)" }, { label: "Colors", value: "16 Million" }, { label: "Connectivity", value: "WiFi/Bluetooth" }, { label: "Lifespan", value: "25000 hours" }, { label: "Compatibility", value: "All Major Systems" }] },
+        { id: 94, name: "Smart Plug", price: "KES 1,800", image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd6?w=600&h=600&fit=crop4", specs: [{ label: "Power Rating", value: "Max 16A/3680W" }, { label: "Connectivity", value: "WiFi 2.4GHz" }, { label: "Scheduling", value: "Yes" }, { label: "Energy Monitoring", value: "Real-time" }, { label: "Compact Design", value: "Non-blocking" }, { label: "Warranty", value: "2 years" }] },
+        { id: 95, name: "Video Doorbell", price: "KES 8,500", image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd6?w=600&h=600&fit=crop4", specs: [{ label: "Resolution", value: "1080p HD Video" }, { label: "Field of View", value: "160 degrees" }, { label: "Night Vision", value: "Infrared" }, { label: "Power", value: "Battery Powered" }, { label: "Installation", value: "Easy DIY" }, { label: "Cloud Storage", value: "Included (free)" }] },
+        { id: 96, name: "Smart Security Camera", price: "KES 5,800", image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd6?w=600&h=600&fit=crop4", specs: [{ label: "Resolution", value: "2K Video" }, { label: "FOV", value: "140 degrees" }, { label: "Night Vision", value: "Infrared 30ft Range" }, { label: "Connectivity", value: "WiFi 2.4/5GHz" }, { label: "Alert", value: "Real-time Alerts" }, { label: "Storage", value: "Cloud + Local" }] },
+        { id: 97, name: "Smart Thermostat", price: "KES 12,000", image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd6?w=600&h=600&fit=crop4", specs: [{ label: "Temperature Control", value: "±0.5°C" }, { label: "Remote Access", value: "Yes via App" }, { label: "Learning AI", value: "Adaptive" }, { label: "Energy Saving", value: "30% average" }, { label: "Installation", value: "Professional" }, { label: "Warranty", value: "3 years" }] },
+        { id: 98, name: "Smart Speaker", price: "KES 4,500", image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd6?w=600&h=600&fit=crop4", specs: [{ label: "Voice Assistant", value: "Alexa/Google" }, { label: "Audio", value: "360° Omnidirectional" }, { label: "Power", value: "5W Speaker" }, { label: "Connectivity", value: "Dual WiFi + Bluetooth" }, { label: "Display", value: "Optional LED Ring" }, { label: "Commands", value: "Thousands" }] },
+        { id: 99, name: "VR Headset", price: "KES 18,500", image: "https://images.unsplash.com/photo-1612815154858-60aa4c59eaa?w=600&h=600&fit=crop6", specs: [{ label: "Resolution", value: "1832x1920 per eye" }, { label: "Refresh Rate", value: "90Hz" }, { label: "FOV", value: "110 degrees" }, { label: "Tracking", value: "6DOF Inside-out" }, { label: "Games Library", value: "1000+ Titles" }, { label: "Battery", value: "2.5-3 hours" }] },
+        { id: 100, name: "Drone 4K", price: "KES 35,000", image: "https://images.unsplash.com/photo-1579408959061-cbfbbd7c068?w=600&h=600&fit=crop8", specs: [{ label: "Camera", value: "4K@30fps" }, { label: "Flight Time", value: "31 minutes" }, { label: "Max Speed", value: "68 km/h" }, { label: "Range", value: "Up to 8km" }, { label: "Gimbal", value: "3-axis Stabilized" }, { label: "Battery", value: "Intelligent LiPo" }] },
+        { id: 101, name: "Action Camera", price: "KES 8,200", image: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99?w=600&h=600&fit=cropf", specs: [{ label: "Resolution", value: "4K@60fps" }, { label: "Stabilization", value: "Hypersmooth 5.0" }, { label: "Water Resistance", value: "33ft" }, { label: "Temperature Range", value: "-10~45°C" }, { label: "Battery", value: "1250mAh (90min)" }, { label: "Weight", value: "149g" }] },
+        { id: 102, name: "Smart Watch Band", price: "KES 1,500", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf3?w=600&h=600&fit=crop0", specs: [{ label: "Material", value: "Silicone Sport" }, { label: "Compatibility", value: "Universal 20mm" }, { label: "Colors", value: "Multiple Options" }, { label: "Water Resistant", value: "Yes" }, { label: "Installation", value: "Tool-free" }, { label: "Durability", value: "High-quality" }] },
+        { id: 103, name: "Phone Gimbal", price: "KES 6,500", image: "https://images.unsplash.com/photo-1612831661288-0d6f2fa14a3?w=600&h=600&fit=crope", specs: [{ label: "Type", value: "3-Axis Motorized" }, { label: "Payload", value: "Up to 300g" }, { label: "Battery", value: "5000mAh (12hr)" }, { label: "Stabilization", value: "Advanced AI" }, { label: "Modes", value: "Portrait/Landscape" }, { label: "Tripod", value: "Included" }] },
+        { id: 104, name: "Ring Light", price: "KES 3,200", image: "https://images.unsplash.com/photo-1591481191966-5ec5f0cfb23?w=600&h=600&fit=crop7", specs: [{ label: "Size", value: "10 inch LED" }, { label: "Color Temperature", value: "3000-6500K" }, { label: "Brightness", value: "100% Dimmable" }, { label: "Power", value: "USB-powered" }, { label: "Mount", value: "Adjustable Phone Holder" }, { label: "Use Case", value: "Streaming/Vlogging" }] },
+        { id: 105, name: "Projector 4K", price: "KES 42,000", image: "https://images.unsplash.com/photo-1559056199-641a0ac8b3f?w=600&h=600&fit=crop4", specs: [{ label: "Resolution", value: "4K UHD" }, { label: "Brightness", value: "3000 Lumens" }, { label: "Throw Ratio", value: "1.2:1" }, { label: "Connectivity", value: "WiFi/HDMI/USB" }, { label: "Keystone", value: "±40° Auto" }, { label: "Warranty", value: "2 years" }] }
+    ];
+
+    let currentPage = 1;
+    let currentProductId = parseInt(new URLSearchParams(window.location.search).get('id')) || 1;
+    const currentProduct = allProducts.find(p => p.id === currentProductId);
+
+    if (currentProduct) {
+        document.getElementById('productImage').src = currentProduct.image;
+        document.getElementById('productName').textContent = currentProduct.name;
+        document.getElementById('productPrice').textContent = currentProduct.price;
+        
+        const specsList = document.getElementById('specsList');
+        currentProduct.specs.forEach(spec => {
+            const specItem = document.createElement('div');
+            specItem.className = 'spec-item';
+            specItem.innerHTML = `
+                <span class="spec-label">${spec.label}</span>
+                <span class="spec-value">${spec.value}</span>
+            `;
+            specsList.appendChild(specItem);
+        });
+
+        // Add product navigation
+        const navDiv = document.getElementById('productNav');
+        
+        if (currentProductId > 1) {
+            const prevBtn = document.createElement('a');
+            prevBtn.href = `product-detail.html?id=${currentProductId - 1}`;
+            prevBtn.className = 'nav-btn';
+            prevBtn.textContent = '← Previous Product';
+            navDiv.appendChild(prevBtn);
+        }
+
+        const backBtn = document.createElement('a');
+        backBtn.href = 'gallery.html';
+        backBtn.className = 'nav-btn';
+        backBtn.textContent = 'View All Products';
+        navDiv.appendChild(backBtn);
+
+        if (currentProductId < allProducts.length) {
+            const nextBtn = document.createElement('a');
+            nextBtn.href = `product-detail.html?id=${currentProductId + 1}`;
+            nextBtn.className = 'nav-btn';
+            nextBtn.textContent = 'Next Product →';
+            navDiv.appendChild(nextBtn);
+        }
+    }
+</script>
+</body>
+</html>
+

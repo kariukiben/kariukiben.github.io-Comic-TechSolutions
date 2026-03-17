@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Products - NovaTech Solutions</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .product a {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            height: 100%;
+        }
+        .product img {
+            cursor: pointer;
+        }
+        .product img:hover {
+            opacity: 0.9;
+            transition: opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="logo">
+            <h1>NovaTech Solutions</h1>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="gallery.html">Products</a>
+            <a href="directors.html">Directors</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+    </div>
+</header>
+
+<section class="products-section">
+    <div class="products-container">
+        <h2>Our Products - 105+ Items</h2>
+        
+        <!-- Display Options -->
+        <div class="display-options">
+            <label for="itemsPerPage">Items per page:</label>
+            <select id="itemsPerPage">
+                <option value="25">25</option>
+                <option value="50" selected>50</option>
+                <option value="100">100</option>
+                <option value="105">All (105)</option>
+            </select>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid"></div>
+
+        <!-- Pagination Controls -->
+        <div class="pagination" id="pagination"></div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 NovaTech Solutions</p>
+</footer>
+
+<script>
+    const products = [
+        { id: 1, name: "Nova X Smartphone", price: "KES 38,000", image: "https://images.unsplash.com/photo-1511707267537-b85faf00021e?w=400&h=400&fit=crop", category: "Smartphones" },
+        { id: 2, name: "Nova Pro Max", price: "KES 55,000", image: "https://images.unsplash.com/photo-1552286881-e76055e825e0?w=400&h=400&fit=crop", category: "Smartphones" },
+        { id: 3, name: "Nova Lite", price: "KES 22,000", image: "https://images.unsplash.com/photo-1567581935884-eadf8faf4952?w=400&h=400&fit=crop", category: "Smartphones" },
+        { id: 4, name: "Nova Ultra", price: "KES 75,000", image: "https://images.unsplash.com/photo-1505228395891-9a51e7e86e81?w=400&h=400&fit=crop", category: "Smartphones" },
+        { id: 5, name: "Nova Mini", price: "KES 18,000", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=400&fit=crop", category: "Smartphones" },
+        { id: 6, name: "Nova Plus", price: "KES 42,000", image: "https://images.unsplash.com/photo-1511854571012-75ca9d3a65a4?w=400&h=400&fit=crop", category: "Smartphones" },
+        { id: 7, name: "Nova Edge", price: "KES 65,000", image: "https://images.unsplash.com/photo-1563949545-0e4b0f3a8f5e?w=400&h=400&fit=crop", category: "Smartphones" },
+        { id: 8, name: "Nova Prime", price: "KES 28,000", image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400&h=400&fit=crop", category: "Smartphones" },
+        { id: 9, name: "Nova Elite", price: "KES 85,000", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=400&fit=crop", category: "Smartphones" },
+        { id: 10, name: "Nova Core", price: "KES 15,000", image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&h=400&fit=crop", category: "Smartphones" },
+        { id: 11, name: "NovaBook Pro", price: "KES 120,000", image: "https://images.unsplash.com/photo-1588872657840-790ff3bda245?w=400&h=400&fit=crop", category: "Laptops" },
+        { id: 12, name: "NovaBook Gaming", price: "KES 165,000", image: "https://images.unsplash.com/photo-1593642634315-48f5414c3ad9?w=400&h=400&fit=crop", category: "Laptops" },
+        { id: 13, name: "NovaBook Air", price: "KES 85,000", image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=400&fit=crop", category: "Laptops" },
+        { id: 14, name: "NovaBook Studio", price: "KES 180,000", image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400&h=400&fit=crop", category: "Laptops" },
+        { id: 15, name: "NovaBook Business", price: "KES 95,000", image: "https://images.unsplash.com/photo-1516387938699-c52646db42da?w=400&h=400&fit=crop", category: "Laptops" },
+        { id: 16, name: "NovaBook Creator", price: "KES 150,000", image: "https://images.unsplash.com/photo-1588678230604-c2aef5e40590?w=400&h=400&fit=crop", category: "Laptops" },
+        { id: 17, name: "NovaBook Ultra", price: "KES 210,000", image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop", category: "Laptops" },
+        { id: 18, name: "NovaBook Lite", price: "KES 65,000", image: "https://images.unsplash.com/photo-1517694712125-e7ac2a5a69d2?w=400&h=400&fit=crop", category: "Laptops" },
+        { id: 19, name: "NovaBook Pro Max", price: "KES 195,000", image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=400&fit=crop", category: "Laptops" },
+        { id: 20, name: "NovaBook Entry", price: "KES 45,000", image: "https://images.unsplash.com/photo-1503387762519-52582bc84b27?w=400&h=400&fit=crop", category: "Laptops" },
+        { id: 21, name: "Nova Tab Pro", price: "KES 85,000", image: "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=400&h=400&fit=crop", category: "Tablets" },
+        { id: 22, name: "Nova Tab Air", price: "KES 52,000", image: "https://images.unsplash.com/photo-1561371264-fbf36ac0ee0e?w=400&h=400&fit=crop", category: "Tablets" },
+        { id: 23, name: "Nova Tab Ultra", price: "KES 125,000", image: "https://images.unsplash.com/photo-1600054894469-fef0055a9f1f?w=400&h=400&fit=crop", category: "Tablets" },
+        { id: 24, name: "Nova Tab Mini", price: "KES 35,000", image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=400&fit=crop", category: "Tablets" },
+        { id: 25, name: "Nova Tab 11", price: "KES 68,000", image: "https://images.unsplash.com/photo-1536431311894-8680c6e746d2?w=400&h=400&fit=crop", category: "Tablets" },
+        { id: 26, name: "Nova Tab Creator", price: "KES 98,000", image: "https://images.unsplash.com/photo-1600054896652-d8bccb1fa7aa?w=400&h=400&fit=crop", category: "Tablets" },
+        { id: 27, name: "Nova Tab Student", price: "KES 28,000", image: "https://images.unsplash.com/photo-1593642532400-2682a8f00a18?w=400&h=400&fit=crop", category: "Tablets" },
+        { id: 28, name: "Nova Tab Plus", price: "KES 75,000", image: "https://images.unsplash.com/photo-1554438771-1a85e5b67b66?w=400&h=400&fit=crop", category: "Tablets" },
+        { id: 29, name: "Nova Tab Gaming", price: "KES 110,000", image: "https://images.unsplash.com/photo-1580523668235-4e0b23b3dfe1?w=400&h=400&fit=crop", category: "Tablets" },
+        { id: 30, name: "Nova Tab Basic", price: "KES 18,000", image: "https://images.unsplash.com/photo-1606813909359-d2c6c06fa7c5?w=400&h=400&fit=crop", category: "Tablets" },
+        { id: 31, name: "Nova Watch 3", price: "KES 14,500", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop", category: "Smartwatches" },
+        { id: 32, name: "Nova Watch Pro", price: "KES 22,000", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop", category: "Smartwatches" },
+        { id: 33, name: "Nova Watch Ultra", price: "KES 28,000", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop", category: "Smartwatches" },
+        { id: 34, name: "Nova Watch Sport", price: "KES 12,000", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop", category: "Smartwatches" },
+        { id: 35, name: "Nova Watch Fit", price: "KES 9,500", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop", category: "Smartwatches" },
+        { id: 36, name: "Nova Watch Elite", price: "KES 35,000", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop", category: "Smartwatches" },
+        { id: 37, name: "Nova Watch Kids", price: "KES 6,500", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop", category: "Smartwatches" },
+        { id: 38, name: "Nova Watch Pro Max", price: "KES 32,000", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop", category: "Smartwatches" },
+        { id: 39, name: "Nova Watch Classic", price: "KES 18,000", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop", category: "Smartwatches" },
+        { id: 40, name: "Nova Watch Mini", price: "KES 11,000", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop", category: "Smartwatches" },
+        { id: 41, name: "Nova Buds", price: "KES 6,500", image: "https://images.unsplash.com/photo-1606813909359-d2c6c06fa7c5?w=400&h=400&fit=crop", category: "Audio" },
+        { id: 42, name: "Nova Buds Pro", price: "KES 9,500", image: "https://images.unsplash.com/photo-1606813909359-d2c6c06fa7c5?w=400&h=400&fit=crop", category: "Audio" },
+        { id: 43, name: "Nova Buds Max", price: "KES 12,000", image: "https://images.unsplash.com/photo-1606813909359-d2c6c06fa7c5?w=400&h=400&fit=crop", category: "Audio" },
+        { id: 44, name: "Over-Ear Headphones", price: "KES 9,500", image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&h=400&fit=crop", category: "Audio" },
+        { id: 45, name: "Nova Wired Earphones", price: "KES 1,500", image: "https://images.unsplash.com/photo-1585386959984-a41552231691?w=400&h=400&fit=crop", category: "Audio" },
+        { id: 46, name: "Bluetooth Speaker", price: "KES 5,800", image: "https://images.unsplash.com/photo-1585060544812-6b45742d762f?w=400&h=400&fit=crop", category: "Audio" },
+        { id: 47, name: "Professional Headphones", price: "KES 18,000", image: "https://images.unsplash.com/photo-1487215078519-e21cc028cb29?w=400&h=400&fit=crop", category: "Audio" },
+        { id: 48, name: "Gaming Headset", price: "KES 8,500", image: "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=400&h=400&fit=crop", category: "Audio" },
+        { id: 49, name: "Wireless Earbuds Pro", price: "KES 7,800", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop", category: "Audio" },
+        { id: 50, name: "Portable Speaker", price: "KES 4,200", image: "https://images.unsplash.com/photo-1576157192033-2300a3e33be5?w=400&h=400&fit=crop", category: "Audio" },
+        { id: 51, name: "Fast Charger", price: "KES 2,300", image: "https://images.unsplash.com/photo-1612831661288-0d6f2fa14a3e?w=400&h=400&fit=crop", category: "Accessories" },
+        { id: 52, name: "Nova Power Bank", price: "KES 4,200", image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&h=400&fit=crop", category: "Accessories" },
+        { id: 53, name: "USB-C Cable", price: "KES 800", image: "https://images.unsplash.com/photo-1609043152269-423dbba4e7e1?w=400&h=400&fit=crop", category: "Accessories" },
+        { id: 54, name: "Lightning Cable", price: "KES 700", image: "https://images.unsplash.com/photo-1609043152269-423dbba4e7e1?w=400&h=400&fit=crop", category: "Accessories" },
+        { id: 55, name: "Screen Protector", price: "KES 500", image: "https://images.unsplash.com/photo-1609043152269-423dbba4e7e1?w=400&h=400&fit=crop", category: "Accessories" },
+        { id: 56, name: "Phone Case", price: "KES 1,200", image: "https://images.unsplash.com/photo-1606966248051-5ce98369f5e2?w=400&h=400&fit=crop", category: "Accessories" },
+        { id: 57, name: "Tempered Glass", price: "KES 600", image: "https://images.unsplash.com/photo-1609043152269-423dbba4e7e1?w=400&h=400&fit=crop", category: "Accessories" },
+        { id: 58, name: "Wireless Charger", price: "KES 2,500", image: "https://images.unsplash.com/photo-1609043152269-423dbba4e7e1?w=400&h=400&fit=crop", category: "Accessories" },
+        { id: 59, name: "Phone Stand", price: "KES 900", image: "https://images.unsplash.com/photo-1609043152269-423dbba4e7e1?w=400&h=400&fit=crop", category: "Accessories" },
+        { id: 60, name: "Laptop Stand", price: "KES 3,500", image: "https://images.unsplash.com/photo-1612831661288-0d6f2fa14a3e?w=400&h=400&fit=crop", category: "Accessories" },
+        { id: 61, name: "USB Hub", price: "KES 2,800", image: "https://images.unsplash.com/photo-1609043152269-423dbba4e7e1?w=400&h=400&fit=crop", category: "Accessories" },
+        { id: 62, name: "HDMI Cable", price: "KES 1,200", image: "https://images.unsplash.com/photo-1609043152269-423dbba4e7e1?w=400&h=400&fit=crop", category: "Accessories" },
+        { id: 63, name: "Laptop Bag", price: "KES 4,500", image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=400&fit=crop", category: "Accessories" },
+        { id: 64, name: "Webcam", price: "KES 4,500", image: "https://images.unsplash.com/photo-1583223667854-ea9e9c7e1d9b?w=400&h=400&fit=crop", category: "Accessories" },
+        { id: 65, name: "Microphone", price: "KES 5,800", image: "https://images.unsplash.com/photo-1612831661288-0d6f2fa14a3e?w=400&h=400&fit=crop", category: "Accessories" },
+        { id: 66, name: "Mechanical Keyboard", price: "KES 7,000", image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&h=400&fit=crop", category: "Peripherals" },
+        { id: 67, name: "Gaming Mouse", price: "KES 3,200", image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d3?w=400&h=400&fit=crop", category: "Peripherals" },
+        { id: 68, name: "Gaming Mouse Pad", price: "KES 1,800", image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d3?w=400&h=400&fit=crop", category: "Peripherals" },
+        { id: 69, name: "Wireless Mouse", price: "KES 2,400", image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d3?w=400&h=400&fit=crop", category: "Peripherals" },
+        { id: 70, name: "LED Keyboard", price: "KES 5,500", image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&h=400&fit=crop", category: "Peripherals" },
+        { id: 71, name: "Wireless Keyboard", price: "KES 3,800", image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&h=400&fit=crop", category: "Peripherals" },
+        { id: 72, name: "Monitor 24 inch", price: "KES 22,000", image: "https://images.unsplash.com/photo-1598970434795-0c54fe7c0642?w=400&h=400&fit=crop", category: "Peripherals" },
+        { id: 73, name: "Monitor 27 inch", price: "KES 32,000", image: "https://images.unsplash.com/photo-1598970434795-0c54fe7c0642?w=400&h=400&fit=crop", category: "Peripherals" },
+        { id: 74, name: "Gaming Monitor", price: "KES 45,000", image: "https://images.unsplash.com/photo-1598970434795-0c54fe7c0642?w=400&h=400&fit=crop", category: "Peripherals" },
+        { id: 75, name: "4K Monitor", price: "KES 65,000", image: "https://images.unsplash.com/photo-1598970434795-0c54fe7c0642?w=400&h=400&fit=crop", category: "Peripherals" },
+        { id: 76, name: "Ultrawide Monitor", price: "KES 85,000", image: "https://images.unsplash.com/photo-1598970434795-0c54fe7c0642?w=400&h=400&fit=crop", category: "Peripherals" },
+        { id: 77, name: "Wireless Trackpad", price: "KES 4,200", image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d3?w=400&h=400&fit=crop", category: "Peripherals" },
+        { id: 78, name: "USB-C Hub", price: "KES 5,500", image: "https://images.unsplash.com/photo-1609043152269-423dbba4e7e1?w=400&h=400&fit=crop", category: "Peripherals" },
+        { id: 79, name: "Docking Station", price: "KES 8,900", image: "https://images.unsplash.com/photo-1609043152269-423dbba4e7e1?w=400&h=400&fit=crop", category: "Peripherals" },
+        { id: 80, name: "External SSD", price: "KES 18,000", image: "https://images.unsplash.com/photo-1588508065123-287b28e3f2b1?w=400&h=400&fit=crop", category: "Peripherals" },
+        { id: 81, name: "External HDD 1TB", price: "KES 8,900", image: "https://images.unsplash.com/photo-1588508065123-287b28e3f2b1?w=400&h=400&fit=crop", category: "Storage" },
+        { id: 82, name: "USB Flash 32GB", price: "KES 800", image: "https://images.unsplash.com/photo-1588702547923-7093a6c3ba33?w=400&h=400&fit=crop", category: "Storage" },
+        { id: 83, name: "USB Flash 64GB", price: "KES 1,200", image: "https://images.unsplash.com/photo-1588702547923-7093a6c3ba33?w=400&h=400&fit=crop", category: "Storage" },
+        { id: 84, name: "USB Flash 128GB", price: "KES 2,200", image: "https://images.unsplash.com/photo-1588702547923-7093a6c3ba33?w=400&h=400&fit=crop", category: "Storage" },
+        { id: 85, name: "MicroSD 64GB", price: "KES 1,500", image: "https://images.unsplash.com/photo-1609043152269-423dbba4e7e1?w=400&h=400&fit=crop", category: "Storage" },
+        { id: 86, name: "MicroSD 128GB", price: "KES 2,800", image: "https://images.unsplash.com/photo-1609043152269-423dbba4e7e1?w=400&h=400&fit=crop", category: "Storage" },
+        { id: 87, name: "External HDD 2TB", price: "KES 14,500", image: "https://images.unsplash.com/photo-1588508065123-287b28e3f2b1?w=400&h=400&fit=crop", category: "Storage" },
+        { id: 88, name: "External SSD 1TB", price: "KES 18,000", image: "https://images.unsplash.com/photo-1588508065123-287b28e3f2b1?w=400&h=400&fit=crop", category: "Storage" },
+        { id: 89, name: "External SSD 2TB", price: "KES 32,000", image: "https://images.unsplash.com/photo-1588508065123-287b28e3f2b1?w=400&h=400&fit=crop", category: "Storage" },
+        { id: 90, name: "Memory Card Reader", price: "KES 2,500", image: "https://images.unsplash.com/photo-1609043152269-423dbba4e7e1?w=400&h=400&fit=crop", category: "Storage" },
+        { id: 91, name: "Smart Home Hub", price: "KES 9,800", image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop", category: "Smart Devices" },
+        { id: 92, name: "Wi-Fi Router", price: "KES 6,800", image: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=400&h=400&fit=crop", category: "Smart Devices" },
+        { id: 93, name: "Smart Light Bulb", price: "KES 2,200", image: "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=400&h=400&fit=crop", category: "Smart Devices" },
+        { id: 94, name: "Smart Plug", price: "KES 1,800", image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop", category: "Smart Devices" },
+        { id: 95, name: "Video Doorbell", price: "KES 8,500", image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop", category: "Smart Devices" },
+        { id: 96, name: "Smart Security Camera", price: "KES 5,800", image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop", category: "Smart Devices" },
+        { id: 97, name: "Smart Thermostat", price: "KES 12,000", image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop", category: "Smart Devices" },
+        { id: 98, name: "Smart Speaker", price: "KES 4,500", image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop", category: "Smart Devices" },
+        { id: 99, name: "VR Headset", price: "KES 18,500", image: "https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=400&h=400&fit=crop", category: "Smart Devices" },
+        { id: 100, name: "Drone 4K", price: "KES 35,000", image: "https://images.unsplash.com/photo-1579408959061-cbfbbd7c0688?w=400&h=400&fit=crop", category: "Smart Devices" },
+        { id: 101, name: "Action Camera", price: "KES 8,200", image: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400&h=400&fit=crop&auto=format&q=80", category: "Smart Devices" },
+        { id: 102, name: "Smart Watch Band", price: "KES 1,500", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop&auto=format&q=80", category: "Smart Devices" },
+        { id: 103, name: "Phone Gimbal", price: "KES 6,500", image: "https://images.unsplash.com/photo-1612831661288-0d6f2fa14a3e?w=400&h=400&fit=crop&auto=format&q=80", category: "Smart Devices" },
+        { id: 104, name: "Ring Light", price: "KES 3,200", image: "https://images.unsplash.com/photo-1591481191966-5ec5f0cfb237?w=400&h=400&fit=crop&auto=format&q=80", category: "Smart Devices" },
+        { id: 105, name: "Projector 4K", price: "KES 42,000", image: "https://images.unsplash.com/photo-1559056199-641a0ac8b3f4?w=400&h=400&fit=crop&auto=format&q=80", category: "Smart Devices" }
+    ];
+
+    let currentPage = 1;
+    let itemsPerPage = 50;
+
+    function displayProducts(page) {
+        const grid = document.getElementById('productsGrid');
+        grid.innerHTML = '';
+        
+        const startIndex = (page - 1) * itemsPerPage;
+        const endIndex = startIndex + itemsPerPage;
+        const paginatedProducts = products.slice(startIndex, endIndex);
+
+        paginatedProducts.forEach(product => {
+            const productCard = document.createElement('div');
+            productCard.className = 'product';
+            productCard.innerHTML = `
+                <a href="product-detail.html?id=${product.id}">
+                    <img src="${product.image}" alt="${product.name}">
+                </a>
+                <div class="product-info">
+                    <h3>${product.name}</h3>
+                    <strong class="product-price">${product.price}</strong>
+                </div>
+            `;
+            grid.appendChild(productCard);
+        });
+
+        updatePagination();
+    }
+
+    function updatePagination() {
+        const totalPages = Math.ceil(products.length / itemsPerPage);
+        const paginationDiv = document.getElementById('pagination');
+        paginationDiv.innerHTML = '';
+
+        // Previous button
+        if (currentPage > 1) {
+            const prevBtn = document.createElement('button');
+            prevBtn.textContent = '← Previous';
+            prevBtn.className = 'pagination-btn';
+            prevBtn.onclick = () => {
+                currentPage--;
+                displayProducts(currentPage);
+                window.scrollTo(0, 0);
+            };
+            paginationDiv.appendChild(prevBtn);
+        }
+
+        // Page numbers
+        for (let i = 1; i <= totalPages; i++) {
+            const btn = document.createElement('button');
+            btn.textContent = i;
+            btn.className = i === currentPage ? 'pagination-btn active' : 'pagination-btn';
+            btn.onclick = () => {
+                currentPage = i;
+                displayProducts(currentPage);
+                window.scrollTo(0, 0);
+            };
+            paginationDiv.appendChild(btn);
+        }
+
+        // Next button
+        if (currentPage < totalPages) {
+            const nextBtn = document.createElement('button');
+            nextBtn.textContent = 'Next →';
+            nextBtn.className = 'pagination-btn';
+            nextBtn.onclick = () => {
+                currentPage++;
+                displayProducts(currentPage);
+                window.scrollTo(0, 0);
+            };
+            paginationDiv.appendChild(nextBtn);
+        }
+    }
+
+    // Display options
+    document.getElementById('itemsPerPage').addEventListener('change', (e) => {
+        itemsPerPage = parseInt(e.target.value);
+        currentPage = 1;
+        displayProducts(currentPage);
+    });
+
+  </script>
+</body>
+</html>
